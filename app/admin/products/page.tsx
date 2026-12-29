@@ -28,7 +28,8 @@ export default function ProductManagement() {
   const [cap,setCap] = useState("Medium");
   const [stock,setStock] = useState("10");
   const [featured,setFeatured] = useState(false);
-  const [images,setImages] = useState<string[]>([]);\n  const [editingProduct,setEditingProduct] = useState<Product|null>(null);
+  const [images,setImages] = useState<string[]>([]);
+  const [editingProduct,setEditingProduct] = useState<Product|null>(null);
 
   const loadProducts = useCallback(async () => {
     setLoading(true);
