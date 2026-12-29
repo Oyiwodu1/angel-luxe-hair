@@ -1,11 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" role="img" aria-labelledby="title desc">
-<title id="title">Angel Luxe Hair</title><desc id="desc">Angel Luxe Hair wordmark with a crowned curly-haired beauty portrait.</desc>
-<defs><linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9a8d4"/><stop offset="1" stop-color="#db2777"/></linearGradient><clipPath id="portrait"><circle cx="110" cy="108" r="83"/></clipPath></defs>
-<circle cx="110" cy="108" r="99" fill="#fff7fb" stroke="url(#rose)" stroke-width="7"/><circle cx="110" cy="108" r="88" fill="none" stroke="#f4cfe0" stroke-width="2"/>
-<g clip-path="url(#portrait)"><rect x="24" y="24" width="172" height="172" fill="#fce7f3"/><path d="M36 115c-13-53 15-92 54-93 6-29 41-32 56-7 35-4 55 31 38 61 18 29 1 77-20 92H54z" fill="#24151d"/><ellipse cx="110" cy="112" rx="46" ry="61" fill="#9a5b50"/><path d="M66 98q20-17 38-2M118 96q20-17 38 1" fill="none" stroke="#2c1820" stroke-width="5" stroke-linecap="round"/><path d="M84 121q9 7 18 0M120 121q9 7 18 0" fill="none" stroke="#2c1820" stroke-width="4" stroke-linecap="round"/><path d="M99 145q12 9 24-1" fill="none" stroke="#6f263d" stroke-width="4" stroke-linecap="round"/><path d="M52 202q58-48 116 0" fill="#db2777"/></g>
-<path d="M72 25l10-18 16 15 13-22 14 22 17-15 9 18z" fill="url(#rose)" stroke="#8f1d58" stroke-width="2"/>
-<text x="230" y="103" font-family="Georgia,serif" font-size="62" font-style="italic" font-weight="bold" fill="#db2777">Angel Luxe</text>
-<text x="237" y="158" font-family="Georgia,serif" font-size="39" letter-spacing="10" fill="#3b2030">HAIR</text>
-<path d="M235 174h390" stroke="#f4cfe0" stroke-width="2"/>
-<text x="237" y="199" font-family="Arial,sans-serif" font-size="13" letter-spacing="2.5" fill="#8f6579">LOOK GOOD · FEEL BEAUTIFUL · BE YOU</text>
+<title id="title">Angeluxe Hair</title>
+<desc id="desc">Angeluxe Hair pink italic wordmark with a crowned curly-haired beauty portrait.</desc>
+<defs>
+  <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8bc8"/><stop offset=".52" stop-color="#f02d91"/><stop offset="1" stop-color="#c90068"/></linearGradient>
+  <clipPath id="portrait"><circle cx="110" cy="108" r="83"/></clipPath>
+</defs>
+<circle cx="110" cy="108" r="99" fill="#fff0f8" stroke="url(#rose)" stroke-width="7"/>
+<circle cx="110" cy="108" r="88" fill="none" stroke="#ffacd5" stroke-width="2"/>
+<g clip-path="url(#portrait)">
+  <rect x="24" y="24" width="172" height="172" fill="#ffd5eb"/>
+  <path d="M36 115c-13-53 15-92 54-93 6-29 41-32 56-7 35-4 55 31 38 61 18 29 1 77-20 92H54z" fill="#24151d"/>
+  <ellipse cx="110" cy="112" rx="46" ry="61" fill="#9a5b50"/>
+  <path d="M66 98q20-17 38-2M118 96q20-17 38 1" fill="none" stroke="#2c1820" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84 121q9 7 18 0M120 121q9 7 18 0" fill="none" stroke="#2c1820" stroke-width="4" stroke-linecap="round"/>
+  <path d="M99 145q12 9 24-1" fill="none" stroke="#6f263d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M52 202q58-48 116 0" fill="#e91e83"/>
+</g>
+<path d="M72 25l10-18 16 15 13-22 14 22 17-15 9 18z" fill="url(#rose)" stroke="#9d174d" stroke-width="2"/>
+<text x="225" y="105" font-family="Georgia,serif" font-size="76" font-style="italic" font-weight="bold" letter-spacing="-4" fill="#e91e83">Angeluxe</text>
+<text x="245" y="157" font-family="Georgia,serif" font-size="43" font-style="italic" letter-spacing="3" fill="#4a1833">Hair</text>
+<path d="M245 174h365" stroke="#ffacd5" stroke-width="2"/>
+<text x="245" y="199" font-family="Arial,sans-serif" font-size="13" letter-spacing="2.5" fill="#9d174d">LOOK GOOD · FEEL BEAUTIFUL · BE YOU</text>
 </svg>
