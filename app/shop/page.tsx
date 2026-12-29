@@ -1,4 +1,5 @@
 "use client";
+import "./shop.css";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, SlidersHorizontal, ArrowRight, Heart } from "lucide-react";
