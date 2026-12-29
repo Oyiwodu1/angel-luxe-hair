@@ -14,3 +14,14 @@
 .product-promises>div{color:#db2777}
 .added-note{background:#fff0f7;color:#be185d}
 .reviews-section{background:#fff0f7}
+
+
+/* Angeluxe Hair — vivid pink shop and product styling */
+.shop-hero{background:linear-gradient(135deg,#fff0f8,#ffd2e9 65%,#ffb8dc)}
+.shop-hero h1 em,.shop-view-link,.breadcrumbs a:hover{color:#e91e83}
+.shop-search,.filter-select,.sort-select{border-color:#f5b9d8}
+.product-option.selected,.variation-chip.selected{border-color:#e91e83!important;background:#fff0f8!important;color:#b8005e!important}
+.add-to-cart,.add-cart-button,.product-add-button{background:#e91e83!important;color:#fff!important}
+.add-to-cart:hover,.add-cart-button:hover,.product-add-button:hover{background:#b8005e!important}
+.main-product-image{background:#fff0f8}
+.product-detail{color:#42152f}
