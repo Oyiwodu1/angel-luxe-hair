@@ -40,3 +40,7 @@
 .video-caption{position:absolute;z-index:1;bottom:26px;left:28px;color:#fff;font-size:9px;letter-spacing:2px;font-weight:700;text-shadow:0 2px 12px #3b2030}
 @media(max-width:850px){.brand-logo img{width:150px;height:56px}.hero-video video{min-height:520px}}
 @media(max-width:620px){.brand-logo img{width:142px;height:52px}.footer-logo img{width:170px;height:76px}.hero-video video{min-height:390px}}
+
+.brand-logo img{width:250px;height:80px}.footer-logo img{width:260px;height:88px}
+@media(max-width:850px){.brand-logo img{width:220px;height:72px}}
+@media(max-width:620px){.brand-logo img{width:190px;height:62px}.footer-logo img{width:230px;height:78px}}
