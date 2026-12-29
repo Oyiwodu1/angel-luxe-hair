@@ -69,7 +69,7 @@ export default function Home() {
         <section className="section" id="collections">
           <div className="section-heading"><span className="eyebrow">FIND YOUR SIGNATURE LOOK</span><h2>Made to feel like <em>you.</em></h2><p>Explore the styles that make every entrance your own.</p></div>
           <div className="category-grid">
-            {categories.map((category) => <a className="category-card" href="/shop" key={category.name}>{siteContent.categoryImages?.[category.name] ? <img src={siteContent.categoryImages[category.name]} alt={category.name} /> : <div className="homepage-media-empty category-media-empty"><span>{category.name}</span><small>Set this image in Website Content</small></div>}<div className="category-label"><strong>{category.name}</strong><small>{category.note}</small><span>EXPLORE <ArrowRight size={13} /></span></div></a>)}
+            {categories.map((category) => <a className="category-card" href="/shop" key={category.name}>{siteContent.categoryImages?.[category.name] ? <img src={siteContent.categoryImages?.[category.name] || ""} alt={category.name} /> : <div className="homepage-media-empty category-media-empty"><span>{category.name}</span><small>Set this image in Website Content</small></div>}<div className="category-label"><strong>{category.name}</strong><small>{category.note}</small><span>EXPLORE <ArrowRight size={13} /></span></div></a>)}
           </div>
         </section>
 
@@ -83,7 +83,7 @@ export default function Home() {
         </section>
 
         <section className="story-section" id="about">
-          <div className="story-image">{siteContent.categoryImages?.["Our Story"] ? <img src={siteContent.categoryImages["Our Story"]} alt="Angeluxe Hair brand story" /> : <div className="homepage-media-empty"><span>OUR STORY</span><small>Add your brand image in Website Content</small></div>}</div>
+          <div className="story-image">{siteContent.categoryImages?.["Our Story"] ? <img src={siteContent.categoryImages?.["Our Story"] || ""} alt="Angeluxe Hair brand story" /> : <div className="homepage-media-empty"><span>OUR STORY</span><small>Add your brand image in Website Content</small></div>}</div>
           <div className="story-copy"><span className="eyebrow">A NOTE FROM ANGEL LUXE</span><h2>Luxury is how<br /><em>you feel.</em></h2><p>At Angeluxe Hair, we believe the right hair is more than an accessory. It is an expression of confidence, individuality and the beauty that is already yours.</p><p>Find the style that feels like you. We'll take care of the little details.</p><a className="text-link" href="#shop">DISCOVER ANGEL LUXE <ArrowRight size={15} /></a></div>
         </section>
 
