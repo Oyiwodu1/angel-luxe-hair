@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, CreditCard, LockKeyhole, MapPin, PackageCheck, Truck } from "lucide-react";
-import "./cart.css";
+import "../cart/cart.css";
 
 export default function CheckoutPage() {
   const [signedIn, setSignedIn] = useState(false);
