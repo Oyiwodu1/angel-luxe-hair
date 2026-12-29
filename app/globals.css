@@ -29,3 +29,14 @@
 .bag-count{background:#db2777}
 .toast{background:#be185d}
 @media(max-width:620px){.nav{background:#fff2f8;border-bottom-color:#f5c6dc}}
+
+/* Branded logo and cinematic hair-model hero */
+.brand-logo{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.brand-logo img{display:block;width:178px;height:64px;object-fit:contain;object-position:left center}
+.footer-logo img{width:190px;height:82px;object-position:left center;filter:drop-shadow(0 3px 12px #db277733)}
+.hero-video{position:relative;overflow:hidden;background:#f5c6dc}
+.hero-video video{display:block;width:100%;height:100%;min-height:610px;object-fit:cover;object-position:center}
+.hero-video:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(59,32,48,.32))}
+.video-caption{position:absolute;z-index:1;bottom:26px;left:28px;color:#fff;font-size:9px;letter-spacing:2px;font-weight:700;text-shadow:0 2px 12px #3b2030}
+@media(max-width:850px){.brand-logo img{width:150px;height:56px}.hero-video video{min-height:520px}}
+@media(max-width:620px){.brand-logo img{width:142px;height:52px}.footer-logo img{width:170px;height:76px}.hero-video video{min-height:390px}}
