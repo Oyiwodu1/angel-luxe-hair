@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, LockKeyhole } from "lucide-react";
-import "../admin/admin.css";
+import "../admin.css";
 
 export default function AdminLoginPage() {
   const router = useRouter();
