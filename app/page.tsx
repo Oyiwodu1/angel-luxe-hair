@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Search, ShoppingBag, Menu, X, Heart, Instagram, ChevronRight } from "lucide-react";
 
 const categories = [
@@ -19,6 +19,9 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const [notice, setNotice] = useState("");
+  const [siteContent, setSiteContent] = useState<{logoUrl?:string|null;heroVideoUrl?:string|null;heroImageUrl?:string|null;categoryImages?:Record<string,string>;promoBannerText?:string|null}>({});
+
+  useEffect(() => { fetch("/api/site-content").then(r => r.json()).then(data => { if (data.settings) setSiteContent(data.settings); }).catch(() => {}); }, []);
 
   function addToBag(productName: string) {
     setCartCount((count) => count + 1);
@@ -28,11 +31,11 @@ export default function Home() {
 
   return (
     <>
-      <div className="announcement">A LITTLE LUXURY, DELIVERED TO YOU · COMPLIMENTARY CARE GUIDE WITH EVERY UNIT</div>
+      <div className="announcement">{siteContent.promoBannerText || "A LITTLE LUXURY, DELIVERED TO YOU · COMPLIMENTARY CARE GUIDE WITH EVERY UNIT"}</div>
       <header className="site-header">
         <div className="header-inner">
           <button className="icon-button mobile-menu" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-          <a className="brand brand-logo" href="/" aria-label="Angel Luxe Hair home"><img src="/angel-luxe-logo.svg" alt="Angel Luxe Hair" /></a>
+          <a className="brand brand-logo" href="/" aria-label="Angel Luxe Hair home"><img src={siteContent.logoUrl || "/angel-luxe-logo.svg"} alt="Angel Luxe Hair" /></a>
           <nav className={menuOpen ? "nav nav-open" : "nav"}>
             <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
             <a href="/shop" onClick={() => setMenuOpen(false)}>Shop all</a>
@@ -55,7 +58,7 @@ export default function Home() {
             <a className="button-primary" href="/shop">SHOP THE COLLECTION <ArrowRight size={15} /></a>
             <div className="hero-note"><span className="note-line" /> Made for the woman who knows her worth.</div>
           </div>
-          <div className="hero-image hero-video"><video autoPlay muted loop playsInline poster="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=85" aria-label="Hair model showcasing a flowing hairstyle"><source src="https://videos.pexels.com/video-files/3998422/3998422-hd_1920_1080_25fps.mp4" type="video/mp4" /></video><span className="video-caption">YOUR HAIR. YOUR MOMENT. YOUR LUXE.</span></div>
+          <div className="hero-image hero-video"><video autoPlay muted loop playsInline poster={siteContent.heroImageUrl || "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=85"} aria-label="Hair model showcasing a flowing hairstyle"><source src={siteContent.heroVideoUrl || "https://videos.pexels.com/video-files/3998422/3998422-hd_1920_1080_25fps.mp4"} type="video/mp4" /></video><span className="video-caption">YOUR HAIR. YOUR MOMENT. YOUR LUXE.</span></div>
           <div className="hero-stamp"><span>ANGEL LUXE</span><strong>HAIR</strong><small>BEAUTY IN EVERY STRAND</small></div>
         </section>
 
@@ -66,7 +69,7 @@ export default function Home() {
         <section className="section" id="collections">
           <div className="section-heading"><span className="eyebrow">FIND YOUR SIGNATURE LOOK</span><h2>Made to feel like <em>you.</em></h2><p>Explore the styles that make every entrance your own.</p></div>
           <div className="category-grid">
-            {categories.map((category) => <a className="category-card" href="/shop" key={category.name}><img src={category.image} alt={category.name} /><div className="category-label"><strong>{category.name}</strong><small>{category.note}</small><span>EXPLORE <ArrowRight size={13} /></span></div></a>)}
+            {categories.map((category) => <a className="category-card" href="/shop" key={category.name}><img src={siteContent.categoryImages?.[category.name] || category.image} alt={category.name} /><div className="category-label"><strong>{category.name}</strong><small>{category.note}</small><span>EXPLORE <ArrowRight size={13} /></span></div></a>)}
           </div>
         </section>
 
@@ -87,7 +90,7 @@ export default function Home() {
         <section className="newsletter"><span className="eyebrow">A LITTLE LOVE IN YOUR INBOX</span><h2>Stay in the luxe loop.</h2><p>Be first to hear about new arrivals, special offers and hair care notes.</p><form onSubmit={(event) => { event.preventDefault(); setNotice("Thank you for joining the Angel Luxe list!"); }}><input type="email" placeholder="Your email address" required aria-label="Email address" /><button type="submit">SIGN ME UP <ArrowRight size={14} /></button></form></section>
       </main>
 
-      <footer className="footer"><div className="footer-main"><div><a className="brand footer-brand brand-logo footer-logo" href="/" aria-label="Angel Luxe Hair home"><img src="/angel-luxe-logo.svg" alt="Angel Luxe Hair" /></a><p>Your crown. Your confidence. Your kind of luxury.</p><a className="social-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={17} /> FOLLOW OUR WORLD</a></div><div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a></div><div><h4>HELP & INFORMATION</h4><a href="#footer">Contact</a><a href="#footer">Delivery & pickup</a><a href="#footer">Returns & exchanges</a><a href="#footer">FAQs</a></div><div><h4>YOUR ACCOUNT</h4><a href="#footer">Sign in</a><a href="#footer">Create account</a><a href="#footer">Wishlist</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Angel Luxe Hair. All rights reserved.</span><span>MADE WITH LOVE, WORN WITH CONFIDENCE.</span></div></footer>
+      <footer className="footer"><div className="footer-main"><div><a className="brand footer-brand brand-logo footer-logo" href="/" aria-label="Angel Luxe Hair home"><img src={siteContent.logoUrl || "/angel-luxe-logo.svg"} alt="Angel Luxe Hair" /></a><p>Your crown. Your confidence. Your kind of luxury.</p><a className="social-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={17} /> FOLLOW OUR WORLD</a></div><div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#about">Our story</a></div><div><h4>HELP & INFORMATION</h4><a href="#footer">Contact</a><a href="#footer">Delivery & pickup</a><a href="#footer">Returns & exchanges</a><a href="#footer">FAQs</a></div><div><h4>YOUR ACCOUNT</h4><a href="#footer">Sign in</a><a href="#footer">Create account</a><a href="#footer">Wishlist</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Angel Luxe Hair. All rights reserved.</span><span>MADE WITH LOVE, WORN WITH CONFIDENCE.</span></div></footer>
       {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15} /></button></div>}
     </>
   );
