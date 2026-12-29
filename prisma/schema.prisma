@@ -192,6 +192,15 @@ model Review {
   product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
   @@index([productId, verified])
 }
+model SiteSettings {
+  id              String   @id @default("homepage")
+  logoUrl         String?
+  heroVideoUrl    String?
+  heroImageUrl    String?
+  categoryImages  Json     @default("{}")
+  promoBannerText String?
+  updatedAt       DateTime @updatedAt
+}
 model NewsletterSubscriber {
   id        String   @id @default(cuid())
   email     String   @unique
