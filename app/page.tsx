@@ -21,6 +21,7 @@ export default function Home() {
   useEffect(() => {
     fetch("/api/site-content").then(r => r.json()).then(data => { if (data.settings) setSiteContent(data.settings); }).catch(() => {});
     fetch("/api/products").then(r => r.json()).then(data => { if (Array.isArray(data.products)) setProducts(data.products); }).catch(() => {});
+    fetch("/api/cart", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(data => { if (data && Array.isArray(data.items)) setCartCount(data.items.reduce((total: number, item: { quantity: number }) => total + item.quantity, 0)); }).catch(() => {});
   }, []);
 
   function addToBag(productName: string) {
