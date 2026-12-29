@@ -17,7 +17,8 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const kind = body.kind === "video" ? "video" : "image";
     const timestamp = Math.floor(Date.now() / 1000).toString();
-    const folder = "angel-luxe-homepage";
+    const requestedFolder = typeof body.folder === "string" ? body.folder : "homepage";
+    const folder = requestedFolder === "products" ? "angel-luxe-products" : "angel-luxe-homepage";
     const signatureBase = `folder=${folder}&timestamp=${timestamp}${apiSecret}`;
     const signature = createHash("sha1").update(signatureBase).digest("hex");
     return NextResponse.json({ cloudName, apiKey, timestamp, folder, signature, resourceType: kind });
