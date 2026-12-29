@@ -41,7 +41,7 @@ export default function Home() {
           </nav>
           <div className="header-actions">
             <button className="icon-button search-button" aria-label="Search"><Search /></button>
-            <button className="icon-button bag-button" aria-label={`Shopping bag, ${cartCount} items`}><ShoppingBag /><span className="bag-count">{cartCount}</span></button>
+            <a className="icon-button bag-button" href="/cart" aria-label={`Shopping bag, ${cartCount} items`}><ShoppingBag /><span className="bag-count">{cartCount}</span></a>
           </div>
         </div>
       </header>
