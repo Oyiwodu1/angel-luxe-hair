@@ -22,7 +22,7 @@ Copy `.env.example` to `.env` locally. Do not commit `.env` or put secret values
 - `AUTH_SECRET`: random secret with at least 32 characters.
 - `PAYSTACK_SECRET_KEY`: use the Paystack test secret while developing.
 - `NEXT_PUBLIC_SITE_URL`: local or deployed canonical website URL.
-- `DELIVERY_FEE_KOBO`: delivery charge expressed in kobo; `250000` means ₦2,500.
+- `DELIVERY_FEE_KOBO`: delivery charge expressed in kobo; `250000` means ₦2,500.\n- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: private Cloudinary credentials used for authenticated admin media uploads. Never expose the API secret in a `NEXT_PUBLIC_*` variable.
 
 Generate a secure auth secret with:
 
@@ -34,7 +34,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 
 ```bash
 npx prisma generate
-npx prisma migrate dev --name init
+npx prisma migrate deploy
 ```
 
 For production deployments, run `npm run db:deploy` instead of `migrate dev`.
@@ -78,7 +78,7 @@ npm run dev
 | GET/POST | `/api/admin/products` | Admin | List / create products with variations |
 | GET | `/api/admin/orders` | Admin | List orders |
 | PATCH | `/api/admin/orders/:orderId` | Admin | Update fulfilment / confirm a bank transfer |
-| POST | `/api/newsletter` | Public | Subscribe an email |
+| POST | `/api/newsletter` | Public | Subscribe an email |\n| GET | `/api/site-content` | Public | Read published homepage content |\n| GET/PATCH | `/api/admin/site-content` | Admin | Read / publish homepage content |\n| POST | `/api/admin/media` | Admin | Securely upload homepage images and videos to Cloudinary |
 
 All monetary values stored by the application are whole NGN naira. Paystack requests are converted to kobo at the gateway boundary.
 
@@ -90,7 +90,7 @@ Configure this webhook URL in the Paystack dashboard:
 
 The server validates Paystack's HMAC signature and independently verifies successful transactions with Paystack before marking an order paid. Do not mark a transfer paid merely because a customer uploads a receipt; an administrator must reconcile the funds in the bank account and confirm the transfer in the admin API.
 
-## Important before launch
+## Homepage content manager\n\nThe admin dashboard includes `/admin/content`, where the store owner can update the logo, hero video, fallback hero image, collection images and announcement bar. Media uploads are stored in Cloudinary; configure all three `CLOUDINARY_*` environment variables in the hosting platform before using the upload controls. Images are limited to 10 MB; videos are limited to 50 MB. Saving content updates the homepage settings stored in PostgreSQL.\n\n## Important before launch
 
 - Connect the existing storefront, cart, account and admin screens to these API routes; the current screens still contain preview/sample data.
 - Configure and test the real bank account details and manual reconciliation process. No bank account number is included in this repository.
