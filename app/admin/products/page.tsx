@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, ChevronRight, ImagePlus, Package, Plus, Search, SlidersHorizontal, Star, Trash2, Upload, X } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Package, Plus, Search, SlidersHorizontal, Star, Upload, X } from "lucide-react";
 import "../admin.css";
 
 type Variant = { id: string; sku: string; price: number; stock: number; length: string; laceType: string; density: string; capSize: string; active: boolean };
