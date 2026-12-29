@@ -101,7 +101,7 @@ export default function WebsiteContentPage() {
       <header className="admin-topbar"><div><span className="admin-breadcrumb">STORE MANAGEMENT</span><span>›</span><strong>Website content</strong></div><Link href="/" target="_blank" className="content-view-link">View live store ↗</Link></header>
       <section className="admin-welcome"><div><span className="admin-eyebrow">MAKE THE STORE YOURS</span><h1>Website content<span>.</span></h1><p>Update the images and video customers see on your homepage.</p></div></section>
       {loading ? <div className="content-loading"><LoaderCircle/> Loading your website settings…</div> : <>
-        {error && <div className="admin-notice content-error">{error}</div>}
+        {error && <div className="admin-notice content-error">{error} <Link href="/admin/login">Sign in as administrator</Link></div>}
         {message && <div className="admin-notice content-success"><Check size={15}/>{message}</div>}
         <section className="admin-panel content-card">
           <div className="content-card-heading"><div><span className="admin-eyebrow">BRAND IDENTITY</span><h2>Your logo</h2><p>This appears in the website header and footer.</p></div></div>
