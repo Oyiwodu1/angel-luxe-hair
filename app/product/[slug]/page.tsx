@@ -1,4 +1,6 @@
 "use client";
+import "../../shop/shop.css";
+import { use } from "react";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, Heart, Minus, Plus, ShieldCheck, Truck, ZoomIn } from "lucide-react";
@@ -10,8 +12,9 @@ const catalog:Record<string,{name:string;subtitle:string;description:string;imag
 };
 const money=(n:number)=>"₦"+n.toLocaleString("en-NG");
 function Choice({label,value,options,onChange}:{label:string;value:string;options:string[];onChange:(v:string)=>void}){return <fieldset className="choice-group"><legend>{label} <span>{value}</span></legend><div className="choice-options">{options.map(o=><button type="button" key={o} className={value===o?"choice active":"choice"} onClick={()=>onChange(o)}>{o}</button>)}</div></fieldset>}
-export default function ProductPage({params}:{params:{slug:string}}){
- const p=catalog[params.slug]??catalog["amara-body-wave"];
+export default function ProductPage({params}:{params:Promise<{slug:string}>}){
+ const {slug}=use(params);
+ const p=catalog[slug]??catalog["amara-body-wave"];
  const [length,setLength]=useState("20 inches"),[lace,setLace]=useState("13×4 HD Lace"),[density,setDensity]=useState("180%"),[cap,setCap]=useState("Medium"),[qty,setQty]=useState(1),[image,setImage]=useState(0),[zoom,setZoom]=useState(false),[added,setAdded]=useState(false),[wish,setWish]=useState(false);
  const extraLength={"16 inches":0,"18 inches":10000,"20 inches":20000,"22 inches":35000,"24 inches":50000,"26 inches":70000,"28 inches":90000}[length]??0;
  const extraLace=lace==="5×5 HD Closure"?-15000:lace==="13×6 HD Frontal"?30000:0;
