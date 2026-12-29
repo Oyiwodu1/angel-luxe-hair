@@ -49,7 +49,7 @@ export default function WebsiteContentPage() {
 
   async function upload(file: File | undefined, kind: "image" | "video", target: "logoUrl" | "heroVideoUrl" | "heroImageUrl" | "category", categoryName = "Everyday Luxe") {
     if (!file) return;
-    setError(""); setMessage(""); setUploading(target);
+    setError(""); setMessage(""); setUploading(target === "category" ? categoryName : target);
     try {
       const body = new FormData(); body.append("file", file); body.append("kind", kind);
       const response = await fetch("/api/admin/media", { method: "POST", body });
