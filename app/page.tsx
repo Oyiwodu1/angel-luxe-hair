@@ -35,7 +35,7 @@ export default function Home() {
           <a className="brand" href="#">ANGEL <span>LUXE</span> HAIR</a>
           <nav className={menuOpen ? "nav nav-open" : "nav"}>
             <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
-            <a href="#shop" onClick={() => setMenuOpen(false)}>Shop all</a>
+            <a href="/shop" onClick={() => setMenuOpen(false)}>Shop all</a>
             <a href="#collections" onClick={() => setMenuOpen(false)}>Collections</a>
             <a href="#about" onClick={() => setMenuOpen(false)}>Our story</a>
           </nav>
@@ -52,7 +52,7 @@ export default function Home() {
             <span className="eyebrow">THE ART OF LOOKING LUXE</span>
             <h1>Your crown.<br /><em>Your confidence.</em></h1>
             <p>Beautiful hair. Unforgettable presence. Discover thoughtfully selected wigs made to help you feel like your most confident self.</p>
-            <a className="button-primary" href="#shop">SHOP THE COLLECTION <ArrowRight size={15} /></a>
+            <a className="button-primary" href="/shop">SHOP THE COLLECTION <ArrowRight size={15} /></a>
             <div className="hero-note"><span className="note-line" /> Made for the woman who knows her worth.</div>
           </div>
           <div className="hero-image" role="img" aria-label="Elegant beauty editorial portrait" />
@@ -66,13 +66,13 @@ export default function Home() {
         <section className="section" id="collections">
           <div className="section-heading"><span className="eyebrow">FIND YOUR SIGNATURE LOOK</span><h2>Made to feel like <em>you.</em></h2><p>Explore the styles that make every entrance your own.</p></div>
           <div className="category-grid">
-            {categories.map((category) => <a className="category-card" href="#shop" key={category.name}><img src={category.image} alt={category.name} /><div className="category-label"><strong>{category.name}</strong><small>{category.note}</small><span>EXPLORE <ArrowRight size={13} /></span></div></a>)}
+            {categories.map((category) => <a className="category-card" href="/shop" key={category.name}><img src={category.image} alt={category.name} /><div className="category-label"><strong>{category.name}</strong><small>{category.note}</small><span>EXPLORE <ArrowRight size={13} /></span></div></a>)}
           </div>
         </section>
 
         <section className="featured-section" id="shop">
           <div className="section">
-            <div className="featured-top"><div><span className="eyebrow">THE ANGEL LUXE EDIT</span><h2>Our most-loved pieces</h2><p>Beautifully chosen. Ready for your next moment.</p></div><a className="text-link" href="#shop">VIEW ALL PRODUCTS <ArrowRight size={15} /></a></div>
+            <div className="featured-top"><div><span className="eyebrow">THE ANGEL LUXE EDIT</span><h2>Our most-loved pieces</h2><p>Beautifully chosen. Ready for your next moment.</p></div><a className="text-link" href="/shop">VIEW ALL PRODUCTS <ArrowRight size={15} /></a></div>
             <div className="product-grid">
               {products.map((product) => <article className="product-card" key={product.name}><div className="product-image-wrap"><img src={product.image} alt={product.name} /><span className="product-tag">{product.tag}</span><button className="wishlist" aria-label={`Save ${product.name} to wishlist`}><Heart size={17} /></button><button className="quick-add" onClick={() => addToBag(product.name)}>ADD TO BAG <span>+</span></button></div><div className="product-info"><div><h3>{product.name}</h3><p>{product.type}</p></div><strong>{product.price}</strong></div></article>)}
             </div>
