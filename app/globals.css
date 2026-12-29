@@ -44,3 +44,25 @@
 .brand-logo img{width:250px;height:80px}.footer-logo img{width:260px;height:88px}
 @media(max-width:850px){.brand-logo img{width:220px;height:72px}}
 @media(max-width:620px){.brand-logo img{width:190px;height:62px}.footer-logo img{width:230px;height:78px}}
+
+
+/* Angeluxe Hair — bold, unapologetically pink brand refresh */
+:root{--pink:#f02d91;--deep:#c90068;--soft:#ffd6eb;--pale:#fff0f8;--ink:#42152f;--muted:#93647e;--line:#f7c3df}
+body{background:#fffafd;color:#42152f}
+.announcement{background:#c90068;color:#fff}
+.site-header{background:#fff7fc;border-bottom-color:#f7c3df}
+.nav a:hover,.text-link:hover{color:#e91e83}
+.bag-count{background:#e91e83}
+.hero{background:linear-gradient(135deg,#fff0f8 0%,#ffd6eb 52%,#ffb8dc 100%)}
+.hero-copy{background:transparent}
+.hero-copy .eyebrow,.section-eyebrow,.eyebrow{color:#c90068}
+.primary-button,.button-primary,.hero-copy .btn,.newsletter button{background:#e91e83!important;color:#fff!important;border-color:#e91e83!important}
+.primary-button:hover,.button-primary:hover,.hero-copy .btn:hover,.newsletter button:hover{background:#b8005e!important}
+.section-heading em,.section-heading span,.hero h1 em{color:#e91e83}
+.featured-section,.category-section{background:#fff1f8}
+.newsletter{background:linear-gradient(120deg,#ffe0f0,#ffb8dc)!important}
+.site-footer{background:#42152f}
+.brand img,.footer-logo{filter:none}
+.product-card .product-tag,.product-badge{background:#ffe0f0;color:#b8005e}
+a:focus-visible,button:focus-visible{outline:2px solid #e91e83;outline-offset:3px}
+@media(max-width:700px){.hero{background:linear-gradient(160deg,#fff0f8,#ffc8e3)}}
