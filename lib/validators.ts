@@ -32,6 +32,7 @@ export const productSchema = z.object({
   category: z.string().min(2).max(80),
   images: z.array(z.url()).max(12).default([]),
   status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]).default("DRAFT"),
+  featured: z.boolean().default(false),
   variants: z.array(z.object({
     sku: z.string().min(2).max(80), length: z.string().min(1), laceType: z.string().min(1),
     density: z.string().min(1), capSize: z.string().min(1), price: z.number().int().positive(), stock: z.number().int().min(0)
