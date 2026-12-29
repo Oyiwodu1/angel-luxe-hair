@@ -70,6 +70,19 @@ export default function ProductManagement() {
 
   const createProduct = async (e:React.FormEvent) => {
     e.preventDefault();
+    if (editingProduct) {
+      if (!name.trim() || description.trim().length < 5) { setNotice("Add a product name and a short description."); return; }
+      setSaving(true); setNotice("");
+      try {
+        const response = await fetch(`/api/admin/products/${editingProduct.id}`, { method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify({name:name.trim(),slug:slugify(name),description:description.trim(),category,images,featured}) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not update product.");
+        setProducts(old=>old.map(p=>p.id===editingProduct.id?data.product:p));
+        setShowBuilder(false); setEditingProduct(null); setNotice("Product details and photos updated.");
+      } catch(error) { setNotice(error instanceof Error?error.message:"Could not update product."); }
+      finally { setSaving(false); }
+      return;
+    }
     if (!name.trim() || description.trim().length<5 || lengths.length===0) { setNotice("Add a product name, a short description and at least one length."); return; }
     setSaving(true); setNotice("");
     const slug=slugify(name);
