@@ -51,12 +51,25 @@ export default function WebsiteContentPage() {
     if (!file) return;
     setError(""); setMessage(""); setUploading(target === "category" ? categoryName : target);
     try {
-      const body = new FormData(); body.append("file", file); body.append("kind", kind);
-      const response = await fetch("/api/admin/media", { method: "POST", body });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Upload failed.");
-      if (target === "category") setSettings(current => ({ ...current, categoryImages: { ...current.categoryImages, [categoryName]: data.url } }));
-      else update(target, data.url);
+      const validImage = ["image/jpeg", "image/png", "image/webp", "image/avif"].includes(file.type);
+      const validVideo = ["video/mp4", "video/webm", "video/quicktime"].includes(file.type);
+      if (kind === "image" && !validImage) throw new Error("Choose a JPG, PNG, WEBP or AVIF image.");
+      if (kind === "video" && !validVideo) throw new Error("Choose an MP4, WEBM or MOV video.");
+      if (file.size > (kind === "video" ? 50 : 10) * 1024 * 1024) throw new Error(kind === "video" ? "Video must be 50 MB or smaller." : "Image must be 10 MB or smaller.");
+      const signatureResponse = await fetch("/api/admin/media", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind }) });
+      const signatureData = await signatureResponse.json();
+      if (!signatureResponse.ok) throw new Error(signatureData.error || "Could not prepare secure upload.");
+      const uploadBody = new FormData();
+      uploadBody.append("file", file);
+      uploadBody.append("api_key", signatureData.apiKey);
+      uploadBody.append("timestamp", signatureData.timestamp);
+      uploadBody.append("folder", signatureData.folder);
+      uploadBody.append("signature", signatureData.signature);
+      const uploadResponse = await fetch(`https://api.cloudinary.com/v1_1/${signatureData.cloudName}/${signatureData.resourceType}/upload`, { method: "POST", body: uploadBody });
+      const uploaded = await uploadResponse.json();
+      if (!uploadResponse.ok || !uploaded.secure_url) throw new Error("The media upload failed. Please try again.");
+      if (target === "category") setSettings(current => ({ ...current, categoryImages: { ...current.categoryImages, [categoryName]: uploaded.secure_url } }));
+      else update(target, uploaded.secure_url);
       setMessage("Upload complete. Remember to save and publish your changes.");
     } catch (e) { setError(e instanceof Error ? e.message : "Upload failed."); }
     finally { setUploading(""); }
