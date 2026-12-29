@@ -24,8 +24,8 @@ export async function completePaidOrder(input: {
     });
     await tx.paymentEvent.upsert({
       where: { reference: input.reference },
-      create: { reference: input.reference, status: "SUCCESS", amount: input.amountKobo, raw: input.raw as object ?? undefined },
-      update: { status: "SUCCESS", amount: input.amountKobo, raw: input.raw as object ?? undefined }
+      create: { reference: input.reference, status: "SUCCESS", amount: input.amountKobo },
+      update: { status: "SUCCESS", amount: input.amountKobo }
     });
     await tx.cartItem.deleteMany({ where: { cart: { userId: order.userId } } });
     if (order.couponId) await tx.coupon.update({ where: { id: order.couponId }, data: { usedCount: { increment: 1 } } });
