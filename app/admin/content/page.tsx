@@ -47,7 +47,7 @@ export default function WebsiteContentPage() {
     setSettings(current => ({ ...current, [key]: value }));
   }
 
-  async function upload(file: File | undefined, kind: "image" | "video", target: "logoUrl" | "heroVideoUrl" | "heroImageUrl" | "category") {
+  async function upload(file: File | undefined, kind: "image" | "video", target: "logoUrl" | "heroVideoUrl" | "heroImageUrl" | "category", categoryName = "Everyday Luxe") {
     if (!file) return;
     setError(""); setMessage(""); setUploading(target);
     try {
@@ -55,7 +55,7 @@ export default function WebsiteContentPage() {
       const response = await fetch("/api/admin/media", { method: "POST", body });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Upload failed.");
-      if (target === "category") setSettings(current => ({ ...current, categoryImages: { ...current.categoryImages, "Everyday Luxe": data.url } }));
+      if (target === "category") setSettings(current => ({ ...current, categoryImages: { ...current.categoryImages, [categoryName]: data.url } }));
       else update(target, data.url);
       setMessage("Upload complete. Remember to save and publish your changes.");
     } catch (e) { setError(e instanceof Error ? e.message : "Upload failed."); }
@@ -107,8 +107,7 @@ export default function WebsiteContentPage() {
         </section>
         <section className="admin-panel content-card">
           <div className="content-card-heading"><div><span className="admin-eyebrow">COLLECTIONS</span><h2>Category imagery</h2><p>Change the visual used for a homepage collection.</p></div></div>
-          <div className="content-edit-controls"><label className="content-field">Everyday Luxe image URL<input value={settings.categoryImages["Everyday Luxe"] || ""} onChange={e=>setSettings(s=>({...s,categoryImages:{...s.categoryImages,"Everyday Luxe":e.target.value}}))} placeholder="https://…"/></label><label className="upload-control"><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>upload(e.target.files?.[0],"image","category")}/><UploadCloud size={16}/>{uploading==="category"?"Uploading…":"Upload collection image"}</label></div>
-          {settings.categoryImages["Everyday Luxe"] && <img className="category-media-preview" src={settings.categoryImages["Everyday Luxe"]} alt="Everyday Luxe collection preview"/>}
+          <div className="category-manager-grid">{["Everyday Luxe","Signature Wigs","Bundles & More"].map(category => <div className="category-manager-item" key={category}><label className="content-field">{category} image URL<input value={settings.categoryImages[category] || ""} onChange={e=>setSettings(s=>({...s,categoryImages:{...s.categoryImages,[category]:e.target.value}}))} placeholder="https://…"/></label><label className="upload-control"><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>upload(e.target.files?.[0],"image","category",category)}/><UploadCloud size={15}/>{uploading===category?"Uploading…":"Upload image"}</label>{settings.categoryImages[category] && <img className="category-media-preview" src={settings.categoryImages[category]} alt={category+" preview"}/>}</div>)}</div>
         </section>
         <section className="admin-panel content-card">
           <div className="content-card-heading"><div><span className="admin-eyebrow">STORE ANNOUNCEMENT</span><h2>Announcement bar</h2><p>Short message shown at the very top of the store.</p></div></div>
