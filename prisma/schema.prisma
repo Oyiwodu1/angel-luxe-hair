@@ -145,6 +145,7 @@ model Order {
   subtotal         Int
   discount         Int               @default(0)
   deliveryFee      Int               @default(0)
+  deliveryZoneName String?
   total            Int
   couponId         String?
   paymentReference String?           @unique
@@ -206,4 +207,15 @@ model NewsletterSubscriber {
   id        String   @id @default(cuid())
   email     String   @unique
   createdAt DateTime @default(now())
+}
+
+model DeliveryZone {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  fee       Int
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([active, sortOrder])
 }
