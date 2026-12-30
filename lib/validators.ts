@@ -17,12 +17,13 @@ export const checkoutSchema = z.object({
   recipient: z.string().trim().min(2).max(100),
   email: z.email(),
   addressLine: z.string().trim().max(300).optional(),
+  deliveryZoneId: z.string().min(1).optional(),
   city: z.string().trim().max(100).optional(),
   state: z.string().trim().max(100).optional(),
   deliveryNotes: z.string().trim().max(500).optional(),
   couponCode: z.string().trim().max(40).optional()
 }).superRefine((data, ctx) => {
-  if (data.fulfilment === "DELIVERY" && (!data.addressLine || !data.city || !data.state))
+  if (data.fulfilment === "DELIVERY" && (!data.addressLine || !data.city || !data.state || !data.deliveryZoneId))
     ctx.addIssue({ code: "custom", message: "Delivery address, city and state are required.", path: ["addressLine"] });
 });
 export const productSchema = z.object({
