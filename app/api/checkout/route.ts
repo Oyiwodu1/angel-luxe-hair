@@ -35,12 +35,8 @@ export async function POST(request: NextRequest) {
     }
     let deliveryZone = null;
     if (data.fulfilment === "DELIVERY") {
-      const normalizedState = data.state?.trim().toLowerCase();
-      if (!["fct", "abuja", "federal capital territory"].includes(normalizedState || "")) {
-        return NextResponse.json({ error: "Delivery is currently available within Abuja only." }, { status: 400 });
-      }
-      deliveryZone = await prisma.deliveryZone.findFirst({ where: { id: data.deliveryZoneId, active: true } });
-      if (!deliveryZone) return NextResponse.json({ error: "Choose a valid delivery area. Please refresh checkout and try again." }, { status: 400 });
+      deliveryZone = await prisma.deliveryZone.findFirst({ where: { id: data.deliveryZoneId, active: true, state: { equals: data.state?.trim(), mode: "insensitive" } } });
+      if (!deliveryZone) return NextResponse.json({ error: "Choose a valid delivery area for the selected state. Please refresh checkout and try again." }, { status: 400 });
     }
     const deliveryFee = deliveryZone?.fee ?? 0;
     const total = subtotal - discount + deliveryFee;
