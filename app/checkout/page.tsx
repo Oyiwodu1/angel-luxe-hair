@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useEffect,useMemo,useState } from "react";
 import { ArrowLeft,ArrowRight,CreditCard,LockKeyhole,MapPin,PackageCheck,Truck } from "lucide-react";
 import "../cart/cart.css";
-type Item={id:string;quantity:number;variant:{price:number;length:string;product:{name:string}}};\ntype DeliveryZone={id:string;name:string;fee:number};
+type Item={id:string;quantity:number;variant:{price:number;length:string;product:{name:string}}};
+type DeliveryZone={id:string;name:string;fee:number};
 const money=(n:number)=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(n);
 export default function CheckoutPage(){
  const [items,setItems]=useState<Item[]>([]),[zones,setZones]=useState<DeliveryZone[]>([]),[deliveryZoneId,setDeliveryZoneId]=useState(""),[loading,setLoading]=useState(true),[signedIn,setSignedIn]=useState(false),[method,setMethod]=useState<"PAYSTACK"|"BANK_TRANSFER">("PAYSTACK"),[fulfilment,setFulfilment]=useState<"DELIVERY"|"PICKUP">("DELIVERY"),[email,setEmail]=useState(""),[phone,setPhone]=useState(""),[recipient,setRecipient]=useState(""),[addressLine,setAddressLine]=useState(""),[city,setCity]=useState(""),[state,setState]=useState(""),[deliveryNotes,setDeliveryNotes]=useState(""),[couponCode,setCouponCode]=useState(""),[notice,setNotice]=useState(""),[busy,setBusy]=useState(false);
