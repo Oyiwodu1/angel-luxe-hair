@@ -25,3 +25,63 @@
 .add-to-cart:hover,.add-cart-button:hover,.product-add-button:hover{background:#b8005e!important}
 .main-product-image{background:#fff0f8}
 .product-detail{color:#42152f}
+
+
+/* Angeluxe Hair — clearer, bolder shop and product presentation */
+.shop-hero{
+  background:linear-gradient(125deg,#fff4fa 0%,#ffe0ee 58%,#ffc0dc 100%);
+  padding:88px 20px 78px;
+  border-bottom:1px solid #f5d1e1;
+}
+.shop-hero .eyebrow{font-weight:800}
+.shop-hero h1{font-weight:600;letter-spacing:-1.2px}
+.shop-hero h1 em{color:#b91561;font-weight:600}
+.shop-hero p{font-size:14px;font-weight:600;color:#684b5a;line-height:1.8}
+.shop-toolbar{margin-top:38px;margin-bottom:18px;gap:14px}
+.shop-search,.filter-select,.sort-select{height:48px;border-color:#ecc3d5;background:#fffafd;color:#593d4c}
+.shop-search input,.filter-select select,.sort-select{font-size:12px;font-weight:600;color:#482638}
+.shop-count{font-size:10px;font-weight:800;letter-spacing:1.45px;color:#765366}
+.shop-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 22px;padding-bottom:96px}
+.shop-grid .product-card{min-width:0}
+.shop-grid .product-image-wrap{display:block;height:370px;border-radius:2px;background:#fce7f3}
+.shop-grid .product-image-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.shop-grid .product-card:hover .product-image-wrap img{transform:scale(1.035)}
+.shop-grid .product-info{align-items:flex-start;padding:17px 0 11px}
+.shop-grid .product-info h3{font:600 17px/1.35 var(--serif);color:#3c1c2d}
+.shop-grid .product-info p{font-size:10px;font-weight:600;color:#765d6a;line-height:1.6}
+.shop-grid .product-info>strong{font-size:12px;font-weight:800;color:#3c1c2d}
+.shop-view-link{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#b91561;border-bottom:1px solid #e9b2cb;padding-bottom:5px}
+.shop-view-link:hover{color:#7e0d40}
+.product-tag{font-weight:800;background:#ffe0ef;color:#a51054}
+.breadcrumbs{font-size:10px;font-weight:700;color:#806878}
+.product-detail{gap:6%;margin-top:32px}
+.main-product-image{background:#fff0f7;border:1px solid #f3d5e2}
+.product-detail-copy h1{font-weight:600;letter-spacing:-.7px;color:#351b2a}
+.product-subtitle{font-size:15px;font-weight:600}
+.detail-price{font-size:27px;font-weight:700;color:#3b1b2d}
+.detail-description{font-size:14px;font-weight:500;line-height:1.95;color:#624b58}
+.builder-heading strong,.choice-group legend,.quantity-row>span{font-weight:800}
+.choice{font-size:10px;font-weight:650;border-radius:2px}
+.choice.active{background:#fff0f7;color:#a51054;border-color:#c21867}
+.add-cart-button{background:#c21867;border-color:#c21867;font-weight:800;letter-spacing:1.2px}
+.add-cart-button:hover{background:#94104c;border-color:#94104c}
+.product-promises b{font-size:11px;font-weight:800}
+.product-promises small{font-size:10px;font-weight:600}
+.reviews-section{background:#fff2f8}
+@media(max-width:1000px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-grid .product-image-wrap{height:320px}}
+@media(max-width:760px){
+ .shop-hero{padding:65px 18px 56px}
+ .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+ .shop-grid .product-image-wrap{height:280px}
+ .shop-grid .product-info h3{font-size:16px}
+ .shop-grid .product-info>strong{font-size:11px}
+ .product-detail-copy h1{font-size:40px}
+ .detail-description{font-size:13px}
+}
+@media(max-width:460px){
+ .shop-grid .product-image-wrap{height:225px}
+ .shop-grid .product-info h3{font-size:14px}
+ .shop-grid .product-info p{font-size:9px}
+ .shop-grid .product-info>strong{font-size:10px}
+ .shop-toolbar{margin-top:24px}
+}
