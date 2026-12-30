@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Bell, Box, ChartNoAxesCombined, ChevronDown, ChevronRight, CircleDollarSign, ClipboardList, CreditCard, Download, ExternalLink, Eye, ImagePlus, LayoutDashboard, LogOut, Package, Plus, Search, Settings, ShoppingBag, SlidersHorizontal, Users, Wallet } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Bell, Box, ChartNoAxesCombined, ChevronDown, ChevronRight, CircleDollarSign, ClipboardList, CreditCard, Download, ExternalLink, Eye, ImagePlus, LayoutDashboard, LogOut, Package, Plus, Search, Settings, ShoppingBag, SlidersHorizontal, Truck, Users, Wallet } from "lucide-react";
 import "./admin.css";
 
 type Order = { id: string; customer: string; date: string; total: number; status: "Processing" | "Shipped" | "Delivered" | "Pending"; method: string };
@@ -14,7 +14,7 @@ const initialOrders: Order[] = [
   { id: "ALH-1044", customer: "Dami Johnson", date: "26 Dec 2026", total: 320000, status: "Delivered", method: "Bank transfer" }
 ];
 const money = (n: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(n);
-const nav = [{ label: "Overview", href: "/admin", icon: LayoutDashboard }, { label: "Orders", href: "/admin#orders", icon: ClipboardList }, { label: "Products", href: "/admin/products", icon: Package }, { label: "Website content", href: "/admin/content", icon: ImagePlus }];
+const nav = [{ label: "Overview", href: "/admin", icon: LayoutDashboard }, { label: "Orders", href: "/admin#orders", icon: ClipboardList }, { label: "Products", href: "/admin/products", icon: Package }, { label: "Website content", href: "/admin/content", icon: ImagePlus }, { label: "Delivery areas", href: "/admin/delivery", icon: Truck }];
 
 export default function AdminDashboard() {
   const [orders, setOrders] = useState(initialOrders);
