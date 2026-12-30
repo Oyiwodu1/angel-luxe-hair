@@ -97,7 +97,8 @@ export default function WebsiteContentPage() {
       <div className="admin-nav-label">WORKSPACE</div>
       <Link href="/admin" className="admin-nav"><ArrowLeft size={17}/>Overview</Link>
       <Link href="/admin/products" className="admin-nav">Products</Link>
-      <Link href="/admin/content" className="admin-nav active"><ImagePlus size={17}/>Website content</Link>\n      <Link href="/admin/delivery" className="admin-nav"><Truck size={17}/>Delivery areas</Link>
+      <Link href="/admin/content" className="admin-nav active"><ImagePlus size={17}/>Website content</Link>
+      <Link href="/admin/delivery" className="admin-nav"><Truck size={17}/>Delivery areas</Link>
       <div className="admin-sidebar-bottom"><div className="admin-avatar">AL</div><div><strong>Store Owner</strong><small>Administrator</small></div></div>
     </aside>
     <main className="admin-main content-manager">
