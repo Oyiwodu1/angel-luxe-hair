@@ -67,7 +67,10 @@ export default function WebsiteContentPage() {
       uploadBody.append("signature", signatureData.signature);
       const uploadResponse = await fetch(`https://api.cloudinary.com/v1_1/${signatureData.cloudName}/${signatureData.resourceType}/upload`, { method: "POST", body: uploadBody });
       const uploaded = await uploadResponse.json();
-      if (!uploadResponse.ok || !uploaded.secure_url) throw new Error("The media upload failed. Please try again.");
+      if (!uploadResponse.ok || !uploaded.secure_url) {
+        const cloudinaryMessage = typeof uploaded?.error?.message === "string" ? uploaded.error.message : "Cloudinary rejected the upload. Check the Cloudinary account credentials and upload settings.";
+        throw new Error(`Cloudinary upload failed: ${cloudinaryMessage}`);
+      }
       if (target === "category") setSettings(current => ({ ...current, categoryImages: { ...current.categoryImages, [categoryName]: uploaded.secure_url } }));
       else update(target, uploaded.secure_url);
       setMessage("Upload complete. Remember to save and publish your changes.");
