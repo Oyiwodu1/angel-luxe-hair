@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Check, Plus, Save, Trash2, Truck } from "lucide-react";
+import { ArrowLeft, Check, Plus, Trash2, Truck } from "lucide-react";
 import "../admin.css";
 
 type Zone = { id: string; name: string; fee: number; active: boolean; sortOrder: number };
