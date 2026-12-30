@@ -5,11 +5,13 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Check, Plus, Trash2, Truck } from "lucide-react";
 import "../admin.css";
 
-type Zone = { id: string; name: string; fee: number; active: boolean; sortOrder: number };
+const NIGERIAN_STATES = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara","Federal Capital Territory (FCT)"];
+type Zone = { id: string; state: string; name: string; fee: number; active: boolean; sortOrder: number };
 const money = (value: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(value);
 
 export default function DeliverySettingsPage() {
   const [zones, setZones] = useState<Zone[]>([]);
+  const [state, setState] = useState("Federal Capital Territory (FCT)");
   const [name, setName] = useState("");
   const [fee, setFee] = useState("");
   const [loading, setLoading] = useState(true);
@@ -32,7 +34,7 @@ export default function DeliverySettingsPage() {
   async function addZone(event: React.FormEvent) {
     event.preventDefault(); setSaving(true); setError(""); setNotice("");
     try {
-      const response = await fetch("/api/admin/delivery-zones", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, fee: Number(fee), sortOrder: zones.length }) });
+      const response = await fetch("/api/admin/delivery-zones", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ state, name, fee: Number(fee), sortOrder: zones.length }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not add this area.");
       setZones(current => [...current, data.zone]); setName(""); setFee(""); setNotice("Delivery area added.");
@@ -79,16 +81,17 @@ export default function DeliverySettingsPage() {
       <section className="admin-panel content-card">
         <div className="content-card-heading"><div><span className="admin-eyebrow">ADD A NEW AREA</span><h2>Create a delivery zone</h2><p>Enter the area name and the delivery price in naira.</p></div></div>
         <form onSubmit={addZone} className="delivery-add-form">
-          <label className="content-field">Area / zone name<input value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Wuse, Gwarinpa, Lugbe" minLength={2} maxLength={100} required/></label>
+          <label className="content-field">State<select value={state} onChange={e=>setState(e.target.value)} required>{NIGERIAN_STATES.map(item=><option key={item} value={item}>{item}</option>)}</select></label>
+          <label className="content-field">Area / zone name<input value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Wuse, Gwarinpa, Port Harcourt" minLength={2} maxLength={100} required/></label>
           <label className="content-field">Delivery fee (₦)<input value={fee} onChange={e=>setFee(e.target.value)} type="number" min="0" step="1" placeholder="e.g. 2500" required/></label>
           <button className="admin-primary-btn" disabled={saving}><Plus size={15}/>{saving ? "ADDING…" : "ADD DELIVERY AREA"}</button>
         </form>
       </section>
       <section className="admin-panel content-card">
-        <div className="content-card-heading"><div><span className="admin-eyebrow">CUSTOMER CHECKOUT</span><h2>Configured delivery areas</h2><p>Edit area names and fees, or temporarily switch an area off at any time.</p></div><span className="catalogue-count">{zones.filter(z=>z.active).length} ACTIVE</span></div>
+        <div className="content-card-heading"><div><span className="admin-eyebrow">CUSTOMER CHECKOUT</span><h2>Configured delivery areas</h2><p>Add delivery areas for any Nigerian state or the FCT. Edit their names and fees whenever needed.</p></div><span className="catalogue-count">{zones.filter(z=>z.active).length} ACTIVE</span></div>
         {loading ? <p className="delivery-empty">Loading delivery areas…</p> : zones.length === 0 ? <div className="delivery-empty"><Truck size={25}/><strong>No delivery areas configured yet.</strong><span>Add Abuja areas and their fees above. Delivery checkout will remain unavailable until at least one area is active.</span></div> :
           <div className="delivery-zone-list">{zones.map(zone=><div className="delivery-zone-row" key={zone.id}>
-            <label className="delivery-zone-name"><span>Area name</span><input aria-label={"Area name for "+zone.name} defaultValue={zone.name} minLength={2} maxLength={100} onBlur={e=>{const value=e.target.value.trim();if(value && value!==zone.name)void updateZone(zone,{name:value});}}/><small>{zone.active ? "Visible at checkout" : "Hidden from checkout"}</small></label>
+            <div className="delivery-zone-name"><small>{zone.state}</small><label>Area name<input aria-label={"Area name for "+zone.name} defaultValue={zone.name} minLength={2} maxLength={100} onBlur={e=>{const value=e.target.value.trim();if(value && value!==zone.name)void updateZone(zone,{name:value});}}/><small>{zone.active ? "Visible at checkout" : "Hidden from checkout"}</small></div>
             <label className="delivery-fee-field"><span>Fee (₦)</span><input aria-label={"Delivery fee for "+zone.name} type="number" min="0" step="1" defaultValue={zone.fee} onBlur={e=>{const value=Number(e.target.value);if(value!==zone.fee)void updateZone(zone,{fee:value});}}/></label>
             <label className="delivery-active-toggle"><input type="checkbox" checked={zone.active} onChange={e=>void updateZone(zone,{active:e.target.checked})}/> Active</label>
             <button className="table-icon-btn" aria-label={"Remove "+zone.name} onClick={()=>void removeZone(zone)}><Trash2 size={16}/></button>
