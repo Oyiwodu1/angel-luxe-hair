@@ -145,6 +145,7 @@ model Order {
   subtotal         Int
   discount         Int               @default(0)
   deliveryFee      Int               @default(0)
+  deliveryZoneName String?
   total            Int
   couponId         String?
   paymentReference String?           @unique
@@ -206,4 +207,17 @@ model NewsletterSubscriber {
   id        String   @id @default(cuid())
   email     String   @unique
   createdAt DateTime @default(now())
+}
+
+model DeliveryZone {
+  id        String   @id @default(cuid())
+  state     String   @default("Federal Capital Territory (FCT)")
+  name      String
+  fee       Int
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([state, name])
+  @@index([state, active, sortOrder])
 }

@@ -33,7 +33,12 @@ export async function POST(request: NextRequest) {
       }
       discount = coupon.percentOff ? Math.floor(subtotal * coupon.percentOff / 100) : Math.min(coupon.amountOff ?? 0, subtotal);
     }
-    const deliveryFee = data.fulfilment === "DELIVERY" ? Math.max(0, Math.round(Number(process.env.DELIVERY_FEE_KOBO || "0") / 100)) : 0;
+    let deliveryZone = null;
+    if (data.fulfilment === "DELIVERY") {
+      deliveryZone = await prisma.deliveryZone.findFirst({ where: { id: data.deliveryZoneId, active: true, state: { equals: data.state?.trim(), mode: "insensitive" } } });
+      if (!deliveryZone) return NextResponse.json({ error: "Choose a valid delivery area for the selected state. Please refresh checkout and try again." }, { status: 400 });
+    }
+    const deliveryFee = deliveryZone?.fee ?? 0;
     const total = subtotal - discount + deliveryFee;
     const orderNumber = `ALH-${Date.now().toString().slice(-8)}`;
     const reference = data.paymentMethod === "PAYSTACK" ? `alh_${randomUUID().replace(/-/g, "")}` : null;
@@ -44,7 +49,7 @@ export async function POST(request: NextRequest) {
         addressLine: data.fulfilment === "DELIVERY" ? data.addressLine : null,
         city: data.fulfilment === "DELIVERY" ? data.city : null,
         state: data.fulfilment === "DELIVERY" ? data.state : null,
-        deliveryNotes: data.deliveryNotes, subtotal, discount, deliveryFee, total, couponId: coupon?.id,
+        deliveryNotes: data.deliveryNotes, subtotal, discount, deliveryFee, deliveryZoneName: deliveryZone?.name ?? null, total, couponId: coupon?.id,
         paymentReference: reference,
         items: { create: cart.items.map(item => ({
           variantId: item.variantId, productName: item.variant.product.name, sku: item.variant.sku,
